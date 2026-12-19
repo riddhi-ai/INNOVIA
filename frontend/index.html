@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creator Innovia — Editorial Creative Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="./src/styles.css" />
+</head>
+
+<body class="niche-lifestyle">
+  <div id="petal-layer" class="petal-layer" aria-hidden="true"></div>
+
+  <!-- AUTHENTICATION & ROLE-SCOPED AUTHORIZATION PORTAL -->
+  <section id="auth-screen" class="auth-screen split-auth-screen">
+    <div class="auth-split-grid">
+      <!-- LEFT CARD: EDITORIAL BRANDING, MARGINALIA NOTE & QUICK-FILL PROFILES -->
+      <div class="auth-card auth-left-card">
+        <div>
+          <div class="brand-lockup">
+            <span class="brand-icon-box soft-lilac-box" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+              </svg>
+            </span>
+            <div class="brand-wordmark">
+              <span class="wordmark-dark">creator</span> <span class="wordmark-accent">innovia</span>
+              <svg class="wordmark-mark" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" aria-hidden="true">
+                <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07" />
+              </svg>
+            </div>
+          </div>
+
+          <h1 class="auth-hero-heading">
+            Your ideas, your people, your progress. <em>All in one little journal.</em>
+          </h1>
+
+          <p class="auth-subtitle">
+            Sign in with your registered account. Your workspace palette, financial visibility, and collaboration desk
+            adapt automatically to your craft and access scope. New accounts require a private enrollment code.
+          </p>
+
+          <!-- Tilted Paper Note -->
+          <div class="auth-sticky-note" aria-label="Active Niche Theme Quote">
+            <span class="sticky-tape" aria-hidden="true"></span>
+            <div class="sticky-theme-tag">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                aria-hidden="true">
+                <path d="M12 20h9" />
+                <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+              </svg>
+              <span>Active Niche Theme: <strong id="sticky-niche-name">Lifestyle &amp; Aesthetic</strong></span>
+            </div>
+            <blockquote class="sticky-quote-text" id="sticky-quote-text">
+              &ldquo;Make things that feel like you. The numbers will tell the rest of the story.&rdquo;
+            </blockquote>
+          </div>
+        </div>
+
+        <!-- Quick Fill Verified Workspace Profiles -->
+        <div class="quick-fill-box">
+          <div class="quick-fill-heading">QUICK FILL TEST REGISTRATION PROFILES</div>
+          <p class="auth-subtitle">These profiles are for launcher option 3 (Create Account). For option 2, use the generated email and password in Sign In.</p>
+
+          <button type="button" class="profile-preset-card" data-demo="creator">
+            <div class="preset-info">
+              <div class="preset-name">Demo Creator</div>
+              <div class="preset-sub">Content Creator &middot; @creator.authdemo</div>
+            </div>
+            <span class="preset-badge">Full Studio</span>
+          </button>
+
+          <button type="button" class="profile-preset-card" data-demo="member">
+            <div class="preset-info">
+              <div class="preset-name">Demo Team Member</div>
+              <div class="preset-sub">Team Member &middot; Invite required</div>
+            </div>
+            <span class="preset-badge">Team &amp; Time</span>
+          </button>
+
+          <button type="button" class="profile-preset-card" data-demo="collaborator">
+            <div class="preset-info">
+              <div class="preset-name">Demo Brand</div>
+              <div class="preset-sub">Collaborator &middot; Sample brand</div>
+            </div>
+            <span class="preset-badge">Brand Desk</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- RIGHT CARD: ROLE-SCOPED SIGN IN / CREATE ACCOUNT FORM -->
+      <div class="auth-card auth-right-card">
+        <div class="auth-top-bar">
+          <div class="auth-tabs" role="tablist">
+            <button type="button" id="tab-signin" class="auth-tab active" role="tab" aria-selected="true">Sign
+              In</button>
+            <button type="button" id="tab-signup" class="auth-tab" role="tab" aria-selected="false">Create
+              Account</button>
+          </div>
+          <div class="role-scoped-pill">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+            <span>Role-Scoped Auth</span>
+          </div>
+        </div>
+
+        <form id="auth-form" class="auth-form" novalidate>
+          <!-- 1. Role Selector Cards -->
+          <div class="field-group">
+            <label class="step-label">1. Who is signing into Creator Innovia?</label>
+            <div class="role-cards-grid" role="radiogroup" aria-label="Workspace Role">
+              <button type="button" class="role-select-card active" data-role="creator" aria-pressed="true">
+                <div class="role-card-title">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    aria-hidden="true">
+                    <path d="M12 19l7-7 3 3-7 7-3-3z" />
+                    <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
+                    <path d="M2 2l7.586 7.586" />
+                  </svg>
+                  <span>Content Creator</span>
+                </div>
+                <div class="role-card-sub">Journal, Money &amp; Brands</div>
+              </button>
+
+              <button type="button" class="role-select-card" data-role="member" aria-pressed="false">
+                <div class="role-card-title">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    aria-hidden="true">
+                    <circle cx="6" cy="6" r="3" />
+                    <circle cx="6" cy="18" r="3" />
+                    <line x1="20" y1="4" x2="8.12" y2="15.88" />
+                    <line x1="14.47" y1="14.48" x2="20" y2="20" />
+                    <line x1="8.12" y1="8.12" x2="12" y2="12" />
+                  </svg>
+                  <span>Team Member</span>
+                </div>
+                <div class="role-card-sub">Studio, Tasks &amp; Timer</div>
+              </button>
+
+              <button type="button" class="role-select-card" data-role="collaborator" aria-pressed="false">
+                <div class="role-card-title">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    aria-hidden="true">
+                    <rect x="4" y="2" width="16" height="20" rx="2" ry="2" />
+                    <line x1="9" y1="6" x2="9.01" y2="6" />
+                    <line x1="15" y1="6" x2="15.01" y2="6" />
+                    <line x1="9" y1="10" x2="9.01" y2="10" />
+                    <line x1="15" y1="10" x2="15.01" y2="10" />
+                    <line x1="9" y1="14" x2="9.01" y2="14" />
+                    <line x1="15" y1="14" x2="15.01" y2="14" />
+                    <path d="M9 22v-4h6v4" />
+                  </svg>
+                  <span>Collaborator</span>
+                </div>
+                <div class="role-card-sub">Campaigns &amp; Matching</div>
+              </button>
+            </div>
+            <input type="hidden" id="auth-role" value="creator" />
+          </div>
+
+          <!-- 2. Creative Niche Pills -->
+          <div class="field-group" id="signup-niche-row" style="display:none;">
+            <label class="step-label">
+              2. Choose Creative Niche (Adapts Workspace Palette)
+            </label>
+
+            <div class="niche-pills-wrap" role="radiogroup" aria-label="Creative Niche">
+
+              <button type="button" class="niche-pill active" data-niche="lifestyle" aria-pressed="true">
+                <span>Lifestyle &amp; Aesthetic</span>
+              </button>
+
+              <button type="button" class="niche-pill" data-niche="tech" aria-pressed="false">
+                <span>Tech &amp; AI</span>
+              </button>
+
+              <button type="button" class="niche-pill" data-niche="editorial" aria-pressed="false">
+                <span>Wellness &amp; Cozy</span>
+              </button>
+
+              <button type="button" class="niche-pill" data-niche="cafe" aria-pressed="false">
+                <span>Food &amp; Coffee</span>
+              </button>
+
+            </div>
+
+            <input type="hidden" id="auth-niche" value="lifestyle" />
+          </div>
+          <!-- Two-column Name & Role-Specific Handle/Invite/Brand URL -->
+          <div class="form-row" id="signup-profile-row" style="display:none;">
+            <div class="field-group">
+              <label for="auth-name">Full Name / Brand Name *</label>
+              <input type="text" id="auth-name" aria-describedby="err-name" autocomplete="name" maxlength="100" placeholder="e.g., Riddhi Naskari" required />
+              <span class="field-error" id="err-name"></span>
+            </div>
+
+            <div class="field-group">
+              <label id="dynamic-role-label" for="auth-role-proof">Primary Creator Handle / Channel *</label>
+              <input type="text" id="auth-role-proof" aria-describedby="err-role-proof" autocomplete="off" maxlength="300" placeholder="@riddhi.journal" required />
+              <span class="field-error" id="err-role-proof"></span>
+            </div>
+          </div>
+
+          <div class="field-group signup-only" id="signup-enrollment-row" style="display:none;">
+            <label for="auth-enrollment">Private enrollment code *</label>
+            <input type="password" id="auth-enrollment" maxlength="100" autocomplete="off" placeholder="Code issued for your email and role" aria-describedby="err-enrollment" />
+            <span id="err-enrollment" class="field-error"></span>
+          </div>
+          <p id="signup-invite-help" class="auth-subtitle" style="display:none;">Use a private, single-use code from your administrator, or choose option 3 in the local launcher.</p>
+
+          <!-- Email Address -->
+          <div class="field-group">
+            <div class="label-split">
+              <label id="email-field-label" for="auth-email">Creator Email Address *</label>
+              <span class="label-meta" id="email-field-meta">Personal or studio email</span>
+            </div>
+            <input type="email" id="auth-email" aria-describedby="err-email" maxlength="254" placeholder="riddhi@creativestudio.in" required autocomplete="email" />
+            <span class="field-error" id="err-email"></span>
+          </div>
+
+          <!-- Password -->
+          <div class="field-group">
+            <div class="label-split">
+              <label for="auth-password">Password *</label>
+              <button type="button" id="toggle-pw" class="link-action-btn">Show</button>
+            </div>
+            <input type="password" id="auth-password" aria-describedby="err-password" placeholder="Enter your registered password" maxlength="128"
+              required autocomplete="current-password" />
+            <div class="pw-meter-row" id="password-meter" aria-hidden="true" style="display:none;">
+              <div class="pw-bar"><span id="pw-bar-fill"></span></div>
+              <span id="pw-strength-label" class="pw-label">Enter password</span>
+            </div>
+            <span class="field-error" id="err-password"></span>
+          </div>
+
+          <!-- Confirm Password (Create Account mode) -->
+          <div class="field-group signup-only" id="signup-confirm-row" style="display: none;">
+            <label for="auth-password-confirm">Confirm Password *</label>
+            <input type="password" id="auth-password-confirm" aria-describedby="err-password-confirm" placeholder="Re-enter your password" autocomplete="new-password" maxlength="128" />
+            <span class="field-error" id="err-password-confirm"></span>
+          </div>
+
+          <!-- Dynamic Authorization Scope Box -->
+          <div class="scope-preview-box" id="scope-preview-box">
+            <div class="scope-preview-title">
+              Authorization Scope for <strong id="scope-role-name">Content Creator</strong>:
+            </div>
+            <div class="scope-badges-row" id="scope-badges-row">
+              <span class="scope-pill">Money &amp; Profit Diary</span>
+              <span class="scope-pill">Brand Collaborations</span>
+              <span class="scope-pill">Team &amp; Content Studio</span>
+            </div>
+          </div>
+
+          <p id="auth-api-error" class="field-error" role="alert" aria-live="assertive"></p>
+          <noscript><p>Enable JavaScript to use the workspace.</p></noscript>
+          <p id="auth-status" role="status" aria-live="polite"></p>
+          <button type="submit" disabled id="auth-submit-btn" class="primary-btn full-width auth-cta-btn">
+            <span>Enter Creative Space</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN WORKSPACE SHELL -->
+  <div id="app-shell" class="app-shell" style="display: none;">
+    <aside id="sidebar" class="sidebar" aria-label="Primary Workspace Navigation">
+      <div class="sidebar-top">
+        <div class="brand-lockup sidebar-brand">
+          <span class="brand-icon-box" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+              <path d="M9 7h6" />
+            </svg>
+          </span>
+          <span class="brand-title">creator<br />innovia</span>
+        </div>
+        <button type="button" id="close-sidebar-btn" class="icon-btn mobile-only" aria-label="Close navigation menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="sidebar-section-label">YOUR CREATIVE SPACE</div>
+      <nav id="sidebar-nav" class="sidebar-nav"></nav>
+
+      <div class="sidebar-encouragement">
+        <div class="encouragement-icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M12 22V12" />
+            <path d="M12 12C12 7 7 4 3 6c0 5 4 7 9 6z" />
+            <path d="M12 12c0-5 5-8 9-6 0 5-4 7-9 6z" />
+          </svg>
+        </div>
+        <p class="encouragement-copy">A little organised.<br />A lot more creative.</p>
+        <p class="encouragement-sign">you&apos;ve got this</p>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="local-save-note">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Dashboard data saved to MongoDB</span>
+        </div>
+
+        <div class="user-profile-pill">
+          <div id="sidebar-avatar" class="avatar-circle">R</div>
+          <div class="user-meta">
+            <div id="sidebar-username" class="user-name">Riddhi Naskari</div>
+            <div id="sidebar-role-badge" class="user-role">Content Creator</div>
+          </div>
+          <button type="button" id="sign-out-btn" class="sign-out-btn" title="Sign out and switch account">
+            Sign out
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="open-sidebar-btn" class="icon-btn mobile-only" aria-label="Open navigation menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M3 6h18M3 12h18M3 18h18" />
+            </svg>
+          </button>
+          <div class="breadcrumb" id="topbar-breadcrumb">My workspace &rsaquo; My journal</div>
+        </div>
+
+        <div class="topbar-right">
+          <span class="locked-role-tag" id="locked-role-tag"
+            title="Role is locked for the active authenticated session">
+            Role: Content Creator
+          </span>
+          <span class="topbar-date" id="topbar-date"></span>
+          <span class="topbar-avatar-sm" id="topbar-avatar-sm">R</span>
+        </div>
+      </header>
+
+      <main id="workspace-main" class="workspace-main"></main>
+
+      <footer class="workspace-footer">
+        <div class="footer-left">
+          <span class="footer-brand">CREATOR INNOVIA</span>
+          <span class="footer-tagline">your creativity deserves a beautiful home.</span>
+        </div>
+        <div class="footer-right">
+          <span id="footer-niche-label">Theme: Lifestyle &amp; Aesthetic</span>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- MODAL: LOG AN EXPENSE -->
+  <div id="expense-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="expense-modal-title"
+    style="display: none;">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <div class="modal-kicker">A FRESH LITTLE PAGE</div>
+          <h3 id="expense-modal-title" class="modal-serif-title">Log a little expense</h3>
+        </div>
+        <button type="button" id="close-expense-modal" class="icon-btn" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="expense-form" class="modal-form" novalidate>
+        <div class="field-group">
+          <label for="exp-desc">What was it for?</label>
+          <input type="text" id="exp-desc" placeholder="Give it a little description..." required />
+          <span class="field-error" id="err-exp-desc"></span>
+        </div>
+
+        <div class="field-group">
+          <label for="exp-collab">Collaboration</label>
+          <select id="exp-collab"></select>
+        </div>
+
+        <div class="form-row">
+          <div class="field-group">
+            <label for="exp-category">Category</label>
+            <select id="exp-category">
+              <option value="Editing">Editing</option>
+              <option value="Equipment">Equipment</option>
+              <option value="Travel">Travel</option>
+              <option value="Designing">Designing</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="exp-amount">Amount (INR)</label>
+            <input type="number" id="exp-amount" min="1" max="5000000" step="1" placeholder="e.g., 2500" required />
+            <span class="field-error" id="err-exp-amount"></span>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="exp-date">Date</label>
+          <input type="date" id="exp-date" required />
+          <span class="field-error" id="err-exp-date"></span>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="cancel-expense-btn" class="secondary-btn">Cancel</button>
+          <button type="submit" class="primary-btn">Save to my journal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: NEW COLLABORATION -->
+  <div id="collab-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="collab-modal-title"
+    style="display: none;">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <div class="modal-kicker">NEW PARTNERSHIP</div>
+          <h3 id="collab-modal-title" class="modal-serif-title">Add a collaboration</h3>
+        </div>
+        <button type="button" id="close-collab-modal" class="icon-btn" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="collab-form" class="modal-form" novalidate>
+        <div class="field-group">
+          <label for="collab-brand">Brand Name</label>
+          <input type="text" id="collab-brand" placeholder="e.g., Laneige India" required />
+          <span class="field-error" id="err-collab-brand"></span>
+        </div>
+
+        <div class="field-group">
+          <label for="collab-tagline">Campaign Angle</label>
+          <input type="text" id="collab-tagline" placeholder="e.g., Dewy evening skincare routine" required />
+          <span class="field-error" id="err-collab-tagline"></span>
+        </div>
+
+        <div class="form-row">
+          <div class="field-group">
+            <label for="collab-fee">Agreed Fee (INR)</label>
+            <input type="number" id="collab-fee" min="1000" max="10000000" step="100" placeholder="e.g., 35000"
+              required />
+            <span class="field-error" id="err-collab-fee"></span>
+          </div>
+
+          <div class="field-group">
+            <label for="collab-due">Delivery Date</label>
+            <input type="date" id="collab-due" required />
+            <span class="field-error" id="err-collab-due"></span>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="cancel-collab-btn" class="secondary-btn">Cancel</button>
+          <button type="submit" class="primary-btn">Add to desk</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: NEW TASK -->
+  <div id="task-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="task-modal-title"
+    style="display: none;">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <div class="modal-kicker">STUDIO QUEUE</div>
+          <h3 id="task-modal-title" class="modal-serif-title">Add a creative task</h3>
+        </div>
+        <button type="button" id="close-task-modal" class="icon-btn" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="task-form" class="modal-form" novalidate>
+        <div class="field-group">
+          <label for="task-title-input">Task Title</label>
+          <input type="text" id="task-title-input" placeholder="e.g., Colour-grade evening sequence" required />
+          <span class="field-error" id="err-task-title"></span>
+        </div>
+
+        <div class="form-row">
+          <div class="field-group">
+            <label for="task-collab-select">Collaboration</label>
+            <select id="task-collab-select"></select>
+          </div>
+          <div class="field-group">
+            <label for="task-stage-select">Stage</label>
+            <select id="task-stage-select">
+              <option value="Scripting">Scripting</option>
+              <option value="Filming">Filming</option>
+              <option value="Editing">Editing</option>
+              <option value="Review">Review</option>
+              <option value="Publishing">Publishing</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field-group">
+            <label for="task-owner-input">Assignee</label>
+            <input type="text" id="task-owner-input" value="Palak" required />
+          </div>
+          <div class="field-group">
+            <label for="task-due-input">Due Label</label>
+            <input type="text" id="task-due-input" value="14 Dec" required />
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="cancel-task-btn" class="secondary-btn">Cancel</button>
+          <button type="submit" class="primary-btn">Add to checklist</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./src/app.js" defer></script>
+</body>
+
+</html>
